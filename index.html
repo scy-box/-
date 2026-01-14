@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>储丽微 生日快乐</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            overflow: hidden;
+            background-color: #fff;
+        }
+        /* 气泡祝福画面 */
+        #bubbleScreen {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: #fff0f5;
+            display: block;
+            z-index: 2;
+        }
+        /* Hello Kitty风格渐变气泡 */
+        .bubble {
+            position: absolute;
+            padding: 0.8rem 1.2rem;
+            border-radius: 20px;
+            background: linear-gradient(135deg, #ffc2d1, #ffb3c1);
+            color: #e63946;
+            font-size: 0.95rem;
+            box-shadow: 0 4px 12px rgba(255, 105, 180, 0.2);
+            animation: pop 0.6s ease-out forwards;
+            opacity: 0;
+            max-width: 220px;
+            word-wrap: break-word;
+            /* Kitty蝴蝶结装饰 */
+            border: 1px solid #ff8fa3;
+        }
+        .bubble::after {
+            content: "";
+            position: absolute;
+            top: -8px;
+            right: 18px;
+            width: 15px;
+            height: 15px;
+            background: linear-gradient(45deg, #ff4d6d, #ff758f);
+            border-radius: 3px;
+            transform: rotate(45deg);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        @keyframes pop {
+            0% { opacity: 0; transform: scale(0); }
+            80% { transform: scale(1.05); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+
+        /* 粒子合成画面 */
+        #particleScreen {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: #000;
+            display: none;
+            z-index: 1;
+        }
+        .particle {
+            position: absolute;
+            background-color: #ff69b4;
+            border-radius: 50%;
+            opacity: 0;
+        }
+        .final-text {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            color: #fff;
+            font-size: 2.8rem;
+            opacity: 0;
+            text-shadow: 0 0 15px #ff69b4, 0 0 30px #ff69b4;
+            animation: fadeIn 1.2s ease-in-out 3s forwards;
+        }
+        #nameText {
+            top: 45%;
+        }
+        #birthdayText {
+            top: 58%;
+            font-size: 2.2rem;
+        }
+        @keyframes fadeIn {
+            0% { opacity: 0; }
+            100% { opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+    <div id="bubbleScreen"></div>
+    <div id="particleScreen">
+        <div class="final-text" id="nameText">储丽微</div>
+        <div class="final-text" id="birthdayText">Happy Birthday</div>
+    </div>
+
+    <script>
+        const bubbleScreen = document.getElementById('bubbleScreen');
+        const particleScreen = document.getElementById('particleScreen');
+        const nameText = document.getElementById('nameText');
+        const birthdayText = document.getElementById('birthdayText');
+
+        // 30组储丽微专属生日祝福
+        const blessings = [
+            "储丽微，生日快乐！愿你每天都像Hello Kitty一样甜~",
+            "祝储丽微新的一岁，烦恼清零，快乐满格！",
+            "储丽微，生日这天你就是最耀眼的小公主呀~",
+            "愿储丽微的生日，被粉色浪漫和可爱填满~",
+            "储丽微，笑口常开，像Kitty一样无忧无虑~",
+            "新的一岁，储丽微要继续闪闪发光哦！",
+            "储丽微生日快乐！拥有Kitty同款的幸福日常~",
+            "储丽微，今天的你比蛋糕上的草莓还甜！",
+            "祝储丽微生日每天都有小惊喜，好运连连~",
+            "储丽微，愿你的世界永远可爱，永远晴朗~",
+            "储丽微生日快乐！做一辈子的可爱少女~",
+            "储丽微，快来接收这份Kitty主题的生日祝福~",
+            "新岁新起点，储丽微的可爱不打烊！",
+            "祝储丽微被快乐包围，被幸福眷顾~",
+            "储丽微，你的生日就是一场可爱的狂欢~",
+            "储丽微生日快乐！萌力值直接拉满！",
+            "愿储丽微的每一刻，都像糖果一样甜滋滋~",
+            "储丽微，生日要放肆快乐，放肆可爱~",
+            "祝储丽微天天好心情，事事都顺心~",
+            "储丽微，你一笑，整个世界都变可爱啦~",
+            "储丽微生日快乐！可爱指数up up up！",
+            "愿储丽微的生日，如蝴蝶结般绚丽多彩~",
+            "储丽微，今天你最大，所有愿望都实现~",
+            "祝储丽微拥有满满的小确幸，岁岁皆欢愉~",
+            "储丽微，这份专属祝福请你签收啦~",
+            "储丽微生日快乐！做最自在的自己~",
+            "愿储丽微的快乐，像气泡一样冒不停~",
+            "储丽微，发现更多可爱，遇见更多美好~",
+            "祝储丽微生日可爱值爆棚，快乐值满格~",
+            "储丽微，Hello Kitty喊你开启幸福新一岁！"
+        ];
+
+        // 生成气泡：逐个弹出、不遮挡
+        function createBubbles() {
+            let index = 0;
+            const interval = setInterval(() => {
+                if (index >= blessings.length) {
+                    clearInterval(interval);
+                    // 气泡全部显示后停留2秒，再跳转粒子画面
+                    setTimeout(() => {
+                        bubbleScreen.style.display = 'none';
+                        particleScreen.style.display = 'block';
+                        createParticles();
+                    }, 2000);
+                    return;
+                }
+                const bubble = document.createElement('div');
+                bubble.className = 'bubble';
+                bubble.textContent = blessings[index];
+                // 随机位置：避开屏幕边缘，防止遮挡
+                const maxX = window.innerWidth - 240;
+                const maxY = window.innerHeight - 100;
+                const x = Math.max(30, Math.floor(Math.random() * maxX));
+                const y = Math.max(30, Math.floor(Math.random() * maxY));
+                bubble.style.left = `${x}px`;
+                bubble.style.top = `${y}px`;
+                bubbleScreen.appendChild(bubble);
+                index++;
+            }, 350); // 气泡弹出间隔（毫秒），可自行调整
+        }
+
+        // 生成粒子：聚焦到文字
+        function createParticles() {
+            const nameRect = nameText.getBoundingClientRect();
+            const birthdayRect = birthdayText.getBoundingClientRect();
+            const particleNum = 200; // 粒子数量，越多越炫酷
+
+            // 聚焦到名字的粒子
+            for (let i = 0; i < particleNum; i++) {
+                makeParticle(nameRect.left + nameRect.width/2, nameRect.top + nameRect.height/2);
+            }
+            // 聚焦到祝福语的粒子
+            for (let i = 0; i < particleNum; i++) {
+                makeParticle(birthdayRect.left + birthdayRect.width/2, birthdayRect.top + birthdayRect.height/2);
+            }
+        }
+
+        // 创建单个粒子并设置动画
+        function makeParticle(targetX, targetY) {
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            // 随机起始位置
+            const startX = Math.random() * window.innerWidth;
+            const startY = Math.random() * window.innerHeight;
+            particle.style.left = `${startX}px`;
+            particle.style.top = `${startY}px`;
+            // 随机粒子大小
+            const size = Math.random() * 7 + 2;
+            particle.style.width = `${size}px`;
+            particle.style.height = `${size}px`;
+            // 随机动画时长
+            const duration = Math.random() * 3 + 2;
+            // 动态生成粒子移动关键帧
+            const keyframeId = `particleAnim_${Date.now()}_${Math.random()}`;
+            const style = document.createElement('style');
+            style.innerHTML = `
+                @keyframes ${keyframeId} {
+                    0% { opacity: 0; transform: translate(${startX}px, ${startY}px); }
+                    50% { opacity: 1; transform: translate(${targetX}px, ${targetY}px); }
+                    100% { opacity: 0; transform: translate(${targetX}px, ${targetY}px); }
+                }
+            `;
+            document.head.appendChild(style);
+            particle.style.animation = `${keyframeId} ${duration}s ease-in-out forwards`;
+            particleScreen.appendChild(particle);
+        }
+
+        // 页面加载完成后自动启动
+        window.onload = createBubbles;
+    </script>
+</body>
+</html>
